@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Manu Code Testing</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = {darkMode: 'class'};</script>
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --glass-bg: rgba(255,255,255,0.06);
+      --glass-border: rgba(255,255,255,0.08);
+      --accent: linear-gradient(90deg,#7c3aed,#06b6d4);
+    }
+    [data-theme='dark']{ --glass-bg: rgba(255,255,255,0.03); --glass-border: rgba(255,255,255,0.04); }
+
+    body{ font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; }
+
+    /* subtle floating animation for header */
+    .floaty{ animation: floaty 6s ease-in-out infinite; }
+    @keyframes floaty{ 0%{ transform: translateY(0) } 50%{ transform: translateY(-6px)} 100%{ transform: translateY(0) } }
+
+    /* glass card */
+    .glass{ background: var(--glass-bg); border: 1px solid var(--glass-border); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+
+    /* simple responsive grid for cards */
+    @media (min-width:1024px){ .grid-3{ grid-template-columns: repeat(3, minmax(0,1fr)); } }
+
+    /* small helper for transitions */
+    .smooth{ transition: all .25s cubic-bezier(.2,.9,.3,1); }
+
+    /* animated pill for toggles */
+    .pill::after{ content: ''; display:block; width:18px; height:18px; background:white; border-radius:999px; transform: translateX(0); transition: transform .22s; }
+    .pill[data-on='true']{ background: linear-gradient(90deg,#34d399,#06b6d4); }
+    .pill[data-on='true']::after{ transform: translateX(22px); }
+
+    /* mini chart container sizing */
+    .chart-box{ height:120px; }
+
+    /* table zebra */
+    .zebra tbody tr:nth-child(odd){ background: rgba(255,255,255,0.02); }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-slate-50 to-white dark:from-slate-900 dark:to-slate-800 text-slate-900 dark:text-slate-100" data-theme="light">
+  <div class="min-h-screen flex">
+    <!-- SIDEBAR -->
+    <aside id="sidebar" class="w-20 lg:w-64 p-3 flex flex-col gap-4 glass smooth shadow-lg">
+      <div class="flex items-center gap-3 px-2">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-teal-400 flex items-center justify-center text-white font-bold">UI</div>
+        <div class="hidden lg:block">
+          <h3 class="text-lg font-semibold">Nice UI</h3>
+          <p class="text-xs opacity-70">Single-file demo</p>
+        </div>
+      </div>
+
+      <nav class="flex-1">
+        <ul class="space-y-1">
+          <li><button class="w-full flex items-center gap-3 p-2 rounded-md hover:bg-white/5 smooth" data-section="dashboard"><svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 20 20" fill="currentColor"><path d="M3 3h4v4H3zM3 9h4v8H3zM9 3h8v8H9zM9 13h8v-2H9z"/></svg><span class="hidden lg:inline">Dashboard</span></button></li>
+          <li><button class="w-full flex items-center gap-3 p-2 rounded-md hover:bg-white/5 smooth" data-section="analytics"><svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 20 20" fill="currentColor"><path d="M2 11h3v7H2zM7 6h3v12H7zM12 1h3v17h-3z"/></svg><span class="hidden lg:inline">Analytics</span></button></li>
+          <li><button class="w-full flex items-center gap-3 p-2 rounded-md hover:bg-white/5 smooth" data-section="projects"><svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 20 20" fill="currentColor"><path d="M4 3h12v4H4zM4 9h8v8H4z"/></svg><span class="hidden lg:inline">Projects</span></button></li>
+          <li><button class="w-full flex items-center gap-3 p-2 rounded-md hover:bg-white/5 smooth" data-section="settings"><svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 20 20" fill="currentColor"><path d="M11.3 1.046a1 1 0 0 0-2.6 0l-.21.6a8.12 8.12 0 0 0-.92.2l-.56-.3a1 1 0 0 0-1.36.45L3.67 5.4a1 1 0 0 0 .2 1.09l.36.35c-.04.27-.06.55-.06.84s.02.57.06.85l-.36.35a1 1 0 0 0-.2 1.09l1.43 2.45a1 1 0 0 0 1.36.45l.56-.3c.31.1.63.19.96.26l.21.61a1 1 0 0 0 .98.69h2.86a1 1 0 0 0 .98-.69l.21-.61c.33-.07.65-.16.96-.26l.56.3a1 1 0 0 0 1.36-.45l1.43-2.45a1 1 0 0 0-.2-1.09l-.36-.35c.04-.27.06-.55.06-.85s-.02-.57-.06-.84l.36-.35a1 1 0 0 0 .2-1.09L16.22 1.99a1 1 0 0 0-1.36-.45l-.56.3c-.33-.1-.65-.19-.96-.26l-.21-.61z"/></svg><span class="hidden lg:inline">Settings</span></button></li>
+        </ul>
+      </nav>
+
+      <div class="mt-auto px-2">
+        <div class="flex items-center gap-2 justify-between">
+          <div class="hidden lg:flex items-center gap-2">
+            <img src="https://api.dicebear.com/6.x/miniavs/svg?seed=UserX" alt="avatar" class="w-8 h-8 rounded-full"/>
+            <div class="text-xs">
+              <div class="font-semibold">You</div>
+              <div class="opacity-60">@demo</div>
+            </div>
+          </div>
+          <div class="flex gap-2 items-center">
+            <button id="themeToggle" class="p-2 rounded-md glass smooth" title="Toggle theme">
+              <svg id="themeIcon" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 20 20" fill="currentColor"><path d="M10 2a1 1 0 0 1 1 1v1a1 1 0 0 1-2 0V3a1 1 0 0 1 1-1zm-6.364 3.05a1 1 0 1 1 1.414-1.414l.707.707a1 1 0 1 1-1.414 1.414l-.707-.707zM3 10a1 1 0 0 1 1-1h1a1 1 0 1 1 0 2H4a1 1 0 0 1-1-1zm13-1a1 1 0 1 0-1 1h1a1 1 0 1 0 0-2h-1zM6.05 16.95a1 1 0 1 1-1.414-1.414l.707-.707a1 1 0 1 1 1.414 1.414l-.707.707zM10 16a1 1 0 0 1 1 1v1a1 1 0 0 1-2 0v-1a1 1 0 0 1 1-1z"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="flex-1 p-6 lg:p-10">
+      <header class="flex items-center justify-between gap-4 mb-6">
+        <div>
+          <h1 class="text-2xl font-bold floaty">Dashboard</h1>
+          <p class="text-sm opacity-70">An opinionated single-file UI demo with small components.</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="relative">
+            <input id="search" type="search" placeholder="Search projects, users..." class="pl-10 pr-4 py-2 rounded-lg glass smooth w-64 focus:outline-none focus:ring-2 focus:ring-indigo-400" />
+            <svg class="w-5 h-5 absolute left-3 top-2.5 opacity-70" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M13.293 14.707a1 1 0 0 1-1.414 0L8 10.828A4 4 0 1 1 10.828 8l3.879 3.879a1 1 0 0 1 0 1.414zM6 8a2 2 0 1 0 4 0 2 2 0 0 0-4 0z" clip-rule="evenodd"/></svg>
+          </div>
+          <button id="newBtn" class="px-4 py-2 rounded-lg bg-gradient-to-r from-indigo-500 to-teal-400 text-white font-semibold shadow hover:scale-105 smooth">New +</button>
+        </div>
+      </header>
+
+      <!-- PANELS -->
+      <section class="grid gap-4 grid-cols-1 md:grid-cols-2 lg:grid-3 mb-6">
+        <article class="p-4 rounded-2xl glass shadow-lg smooth">
+          <div class="flex items-start justify-between">
+            <div>
+              <h3 class="font-semibold">Monthly traffic</h3>
+              <p class="text-sm opacity-70">Overview of traffic trends</p>
+            </div>
+            <div class="text-right">
+              <div class="text-xl font-bold">+12.4%</div>
+              <div class="text-sm opacity-70">vs last month</div>
+            </div>
+          </div>
+          <div class="mt-3 chart-box">
+            <canvas id="trafficChart"></canvas>
+          </div>
+        </article>
+
+        <article class="p-4 rounded-2xl glass shadow-lg smooth">
+          <h3 class="font-semibold">Active users</h3>
+          <div class="mt-4 flex items-center gap-4">
+            <div>
+              <div class="text-3xl font-bold">3,412</div>
+              <div class="text-sm opacity-70">in the last 30 days</div>
+            </div>
+            <div class="flex-1">
+              <div class="h-3 rounded-full glass overflow-hidden">
+                <div id="progressBar" class="h-3 rounded-full" style="width:72% ; background: linear-gradient(90deg,#7c3aed,#06b6d4);"></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="p-4 rounded-2xl glass shadow-lg smooth">
+          <h3 class="font-semibold">Quick actions</h3>
+          <div class="mt-3 flex flex-wrap gap-2">
+            <button class="px-3 py-2 rounded-md glass smooth">Invite</button>
+            <button class="px-3 py-2 rounded-md glass smooth">Upload</button>
+            <button class="px-3 py-2 rounded-md glass smooth">Export</button>
+            <button class="px-3 py-2 rounded-md glass smooth" id="toggleNotif">Toggle toast</button>
+          </div>
+        </article>
+      </section>
+
+      <!-- TABLE + SIDEBAR DETAILS -->
+      <section class="grid md:grid-cols-3 gap-6">
+        <div class="md:col-span-2 glass rounded-2xl p-4 shadow">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-semibold">Projects</h3>
+            <div class="text-sm opacity-70">Showing <span id="count">6</span> results</div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left zebra">
+              <thead>
+                <tr class="text-sm text-slate-400">
+                  <th class="p-2">Name</th>
+                  <th class="p-2">Owner</th>
+                  <th class="p-2">Status</th>
+                  <th class="p-2">Progress</th>
+                  <th class="p-2">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="projectsTable">
+                <!-- rows injected by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <aside class="glass rounded-2xl p-4 shadow">
+          <h4 class="font-semibold">Overview</h4>
+          <p class="text-sm opacity-70 mt-2">Select a project row to see details. Try searching or toggling theme.</p>
+
+          <div class="mt-4 grid gap-3">
+            <div class="p-3 glass rounded-lg">
+              <div class="flex items-center justify-between">
+                <div>
+                  <div class="text-xs opacity-70">Storage</div>
+                  <div class="font-semibold">12.4 / 50 GB</div>
+                </div>
+                <div class="w-16 chart-box"><canvas id="miniDonut"></canvas></div>
+              </div>
+            </div>
+
+            <div class="p-3 glass rounded-lg">
+              <div class="flex items-center justify-between">
+                <div>
+                  <div class="text-xs opacity-70">Notifications</div>
+                  <div class="font-semibold">Email, Slack</div>
+                </div>
+                <div class="flex items-center gap-3">
+                  <div class="pill rounded-full p-1" data-on="true" id="notifPill"></div>
+                  <div class="text-sm opacity-70">On</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-3 glass rounded-lg">
+              <div class="text-xs opacity-70">Members</div>
+              <div class="flex -space-x-2 mt-2">
+                <img class="w-8 h-8 rounded-full border-2 border-white" src="https://api.dicebear.com/6.x/bottts/svg?seed=alice" />
+                <img class="w-8 h-8 rounded-full border-2 border-white" src="https://api.dicebear.com/6.x/bottts/svg?seed=bob" />
+                <img class="w-8 h-8 rounded-full border-2 border-white" src="https://api.dicebear.com/6.x/bottts/svg?seed=charlie" />
+                <div class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-sm">+3</div>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- MODAL -->
+      <div id="modal" class="fixed inset-0 hidden items-center justify-center z-50">
+        <div class="absolute inset-0 bg-black/40" onclick="hideModal()"></div>
+        <div class="bg-white dark:bg-slate-900 rounded-xl shadow-xl p-6 glass w-full max-w-xl z-10">
+          <h3 class="font-semibold">Create new project</h3>
+          <p class="text-sm opacity-70">A tiny example modal with validation.</p>
+          <div class="mt-4 grid gap-3">
+            <input id="projName" placeholder="Project name" class="p-2 rounded-md glass" />
+            <textarea id="projDesc" placeholder="Short description" class="p-2 rounded-md glass"></textarea>
+            <div class="flex justify-end gap-2">
+              <button class="px-4 py-2 rounded-md" onclick="hideModal()">Cancel</button>
+              <button class="px-4 py-2 rounded-md bg-indigo-600 text-white" onclick="createProject()">Create</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TOAST -->
+      <div id="toast" class="fixed right-6 bottom-6 hidden p-3 rounded-lg shadow-lg glass">Action completed</div>
+
+    </main>
+  </div>
+
+  <!-- libs -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    // sample data
+    const projects = [
+      {name:'Nebula UI', owner:'Alice', status:'Active', progress:82},
+      {name:'Aurora Mobile', owner:'Bob', status:'Stalled', progress:32},
+      {name:'Cascade', owner:'Carol', status:'Active', progress:58},
+      {name:'Helios', owner:'Dave', status:'Planning', progress:12},
+      {name:'Odyssey', owner:'Eve', status:'Active', progress:94},
+      {name:'Atlas', owner:'Frank', status:'Completed', progress:100},
+    ];
+
+    // render table
+    function renderProjects(filter=''){
+      const tbody = document.getElementById('projectsTable');
+      tbody.innerHTML = '';
+      const filtered = projects.filter(p=> (p.name + p.owner + p.status).toLowerCase().includes(filter.toLowerCase()));
+      document.getElementById('count').textContent = filtered.length;
+      filtered.forEach((p,idx)=>{
+        const tr = document.createElement('tr');
+        tr.className='cursor-pointer hover:bg-white/3 smooth';
+        tr.innerHTML = `
+          <td class="p-2"><div class="font-semibold">${p.name}</div><div class="text-xs opacity-60">${p.owner}</div></td>
+          <td class="p-2">${p.owner}</td>
+          <td class="p-2">${p.status}</td>
+          <td class="p-2"><div class="h-3 rounded-full overflow-hidden glass"><div style='width:${p.progress}%; background: linear-gradient(90deg,#7c3aed,#06b6d4); height:100%'></div></div></td>
+          <td class="p-2"><button class='px-2 py-1 rounded-md glass' onclick='selectProject(${idx}, event)'>Open</button></td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function selectProject(i, e){
+      e.stopPropagation();
+      const p = projects[i];
+      showToast(`${p.name} opened`);
+    }
+
+    // chart: traffic
+    const trafficCtx = document.getElementById('trafficChart').getContext('2d');
+    const trafficChart = new Chart(trafficCtx, {
+      type: 'line',
+      data: {
+        labels: ['Week 1','Week 2','Week 3','Week 4'],
+        datasets: [{ label:'Visitors', data:[420, 680, 540, 720], tension:0.4, fill:true, backgroundColor: 'rgba(99,102,241,0.12)', borderColor:'#7c3aed', pointRadius:3 }]
+      },
+      options: { responsive:true, plugins:{legend:{display:false}}, scales:{ y:{ display:false } } }
+    });
+
+    // mini donut
+    const mini = document.getElementById('miniDonut').getContext('2d');
+    new Chart(mini, { type:'doughnut', data:{ labels:['Used','Free'], datasets:[{ data:[12.4, 37.6]}]}, options:{ cutout:'70%', plugins:{legend:{display:false}} } });
+
+    // interactivity
+    document.getElementById('search').addEventListener('input', (e)=> renderProjects(e.target.value));
+    document.getElementById('newBtn').addEventListener('click', showModal);
+
+    function showModal(){ document.getElementById('modal').classList.remove('hidden'); document.getElementById('modal').classList.add('flex'); }
+    function hideModal(){ document.getElementById('modal').classList.remove('flex'); document.getElementById('modal').classList.add('hidden'); }
+    function createProject(){
+      const name = document.getElementById('projName').value.trim();
+      if(!name) return alert('Please enter a project name');
+      projects.unshift({name, owner:'You', status:'Planning', progress:0});
+      hideModal(); renderProjects(); showToast('Project created');
+      document.getElementById('projName').value=''; document.getElementById('projDesc').value='';
+    }
+
+    // toast
+    let toastTimer = null;
+    function showToast(text='Done'){ const t = document.getElementById('toast'); t.textContent = text; t.classList.remove('hidden'); t.classList.add('block'); clearTimeout(toastTimer); toastTimer = setTimeout(()=>{ t.classList.remove('block'); t.classList.add('hidden'); },2500); }
+
+    document.getElementById('toggleNotif').addEventListener('click', ()=> showToast('Toggled!'));
+
+    // theme toggle
+    const themeToggle = document.getElementById('themeToggle');
+    const root = document.body;
+    function setDark(dark){ if(dark){ root.classList.add('dark'); root.setAttribute('data-theme','dark'); document.getElementById('themeIcon').innerHTML = '<path d="M17.293 13.293a8 8 0 1 1-10.586-10.586 8 8 0 0 0 10.586 10.586z"/>'; } else { root.classList.remove('dark'); root.setAttribute('data-theme','light'); document.getElementById('themeIcon').innerHTML = '<path d="M10 2a1 1 0 0 1 1 1v1a1 1 0 0 1-2 0V3a1 1 0 0 1 1-1zM3 10a1 1 0 0 1 1-1h1a1 1 0 1 1 0 2H4a1 1 0 0 1-1-1zM16 9a1 1 0 1 0 0 2h1a1 1 0 0 0 0-2h-1z"/>'; } localStorage.setItem('dark', dark? '1':'0'); }
+    themeToggle.addEventListener('click', ()=> setDark(!document.body.classList.contains('dark')));
+    // load saved theme
+    if(localStorage.getItem('dark') === '1') setDark(true);
+
+    // pill
+    document.getElementById('notifPill').addEventListener('click', ()=>{
+      const el = document.getElementById('notifPill'); const on = el.getAttribute('data-on')==='true'; el.setAttribute('data-on', (!on).toString()); showToast(`Notifications ${!on ? 'enabled' : 'disabled'}`);
+    });
+
+    // initial render
+    renderProjects();
+
+    // small progressive enhancement: keyboard shortcuts
+    window.addEventListener('keydown', (e)=>{
+      if((e.ctrlKey||e.metaKey) && e.key === 'k'){ e.preventDefault(); document.getElementById('search').focus(); }
+      if((e.ctrlKey||e.metaKey) && e.key === 'b'){ e.preventDefault(); const sb = document.getElementById('sidebar'); sb.classList.toggle('hidden'); }
+    });
+
+    // demo: animate progress
+    setInterval(()=>{
+      const p = document.getElementById('progressBar'); const w = parseFloat(p.style.width);
+      const next = Math.min(100, w + (Math.random()*3 - 1)); p.style.width = Math.max(6, next) + '%';
+    }, 1200);
+  </script>
+</body>
+</html>
